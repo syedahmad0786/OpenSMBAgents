@@ -1,8 +1,10 @@
 # OpenSMBAgents — STATUS
 
-## 2026-08-14 — Pushing to GitHub
+## 2026-08-14 — Live on GitHub
 
-Creating public repo `syedahmad0786/OpenSMBAgents` and pushing main.
+Public repo: https://github.com/syedahmad0786/OpenSMBAgents (`main` @ 77cbb82).
+
+Left off: shipped. Optional later: topics, model-in-the-loop evals.
 
 ## 2026-08-14 — Resume: crews, eval, Graphiti/Letta adapters
 
