@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local memory / runtime state (never commit live graphs or trajectories)
+memory/local/
+memory/store/
+runtime/.cache/
+runtime/chroma/
+runtime/faiss/
+*.db
+*.sqlite3
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+credentials.json
+secrets.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Generated indexes / local agent tooling
+.graphify-out/
+.claude-flow/
+.swarm/
+
+# Jupyter
+.ipynb_checkpoints/

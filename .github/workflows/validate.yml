@@ -1,0 +1,32 @@
+name: validate
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  agents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install runtime deps
+        run: pip install -r runtime/requirements.txt
+      - name: Validate agent contract
+        run: python scripts/validate_agents.py
+      - name: Stress test
+        run: python scripts/stress_test.py
+      - name: Crews and skills lint
+        run: python scripts/lint_crews_and_skills.py
+      - name: Held-out eval suite
+        run: python runtime/eval_harness.py
+      - name: Pytest
+        run: python -m pytest -q
+      - name: Dry-run example loop
+        run: |
+          python runtime/langgraph_example.py --dry-run \
+            --agent agents/marketing/linkedin-thought-leadership-hooks-b2b-saas.md
+          python runtime/memory_client_example.py

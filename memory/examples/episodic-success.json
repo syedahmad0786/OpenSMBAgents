@@ -1,0 +1,27 @@
+{
+  "id": "ep_demo_001",
+  "workspace_id": "ws_demo",
+  "agent": "abandoned-cart-recovery-shopify-physical",
+  "agent_version": "1.0",
+  "task_id": "t_demo_cart",
+  "task_type": "email_sequence",
+  "timestamp": "2026-08-01T15:04:00Z",
+  "outcome": "success",
+  "eval_score": 4.6,
+  "utility": 0.92,
+  "trajectory": {
+    "thoughts": ["Physical goods need shipping reassurance in email 2"],
+    "tool_calls": ["shopify.orders.abandoned_checkouts", "memory.retrieve"],
+    "observations": ["Average cart $84, top SKU is ceramic mug"],
+    "artifact_summary": "3-email sequence with 1h / 24h / 72h timing"
+  },
+  "reflection": {
+    "what_worked": "Lead with the exact SKU name and shipping SLA",
+    "what_failed": "",
+    "why": "Physical-goods anxiety is delivery, not license keys",
+    "lesson": "For physical Shopify carts, email 2 must state ship-by window and return window",
+    "confidence": 0.88
+  },
+  "embedding_text": "abandoned cart physical shopify shipping SLA three email sequence",
+  "tags": ["shopify", "email", "physical"]
+}

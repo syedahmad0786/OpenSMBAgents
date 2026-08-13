@@ -1,0 +1,10 @@
+# Minimal example runtime. Pin loosely so clones stay installable.
+pyyaml>=6.0
+langgraph>=0.2.0
+langchain-core>=0.3.0
+pytest>=8.0
+
+# Optional: uncomment when you wire a real model / store
+# langchain-openai>=0.2.0
+# chromadb>=0.5.0
+# networkx>=3.2
