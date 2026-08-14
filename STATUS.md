@@ -1,5 +1,21 @@
 # OpenSMBAgents — STATUS
 
+## 2026-08-14 — Local .venv created and tested
+
+Created `OpenSMBAgents/.venv` (gitignored). Installed `runtime/requirements.txt` plus `crewai==1.15.16`. Ran the suite inside the venv: pytest 27 passed (including live `to_crewai_objects` on shopify-physical-launch), eval 10/10, 5/5 crew dry-runs, 415 agents OK, crew/skill lint 0, LangSmith upload correctly exits 2 without a key. CrewAI telemetry disabled unless a trace key is set.
+
+Left off: environment works offline. Live `kickoff` still needs `OPENAI_API_KEY`; hosted traces need LangSmith or Langfuse.
+
+Next: optional n8n webhook → adapter → trace id.
+
+## 2026-08-14 — CrewAI adapter + LangSmith/Langfuse observe
+
+Added `runtime/crewai_adapter.py` (Markdown crews → sequential Agent/Task/Crew; `--dry-run` needs no extras), `runtime/observe.py` (LangSmith OTel if `LANGSMITH_API_KEY`, Langfuse OpenInference if `LANGFUSE_PUBLIC_KEY`, else no-op), and `eval_harness.py --upload-langsmith|--upload-langfuse|--model-loop`. Reliability: `human_input` from `human_gates`, `allow_delegation=False`, `TOOL_UNAVAILABLE` stubs, workspace memory. Heuristic CI unchanged (10/10). Pytest 26 passed; all 5 crews dry-run.
+
+Left off: live kickoff still needs `crewai` + a model key; hosted upload needs a LangSmith or Langfuse key.
+
+Next: optional n8n webhook → adapter → trace id; DeepEval on the rubric if wanted.
+
 ## 2026-08-14 — Live on GitHub
 
 Public repo: https://github.com/syedahmad0786/OpenSMBAgents (`main` @ 77cbb82).

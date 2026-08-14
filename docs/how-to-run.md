@@ -13,11 +13,15 @@ This is enough for a founder using one specialist a day.
 
 ## 2. Python example (LangGraph-style loop)
 
+From the repo root, use the project venv (already gitignored as `.venv`):
+
 ```bash
-cd runtime
-python -m pip install -r requirements.txt
-copy ..\.env.example .env   # optional
-python langgraph_example.py --agent ../agents/marketing/linkedin-thought-leadership-hooks-b2b-saas.md --dry-run
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r runtime/requirements.txt
+# optional live runner:
+.\.venv\Scripts\python.exe -m pip install crewai
+copy .env.example .env   # optional
+.\.venv\Scripts\python.exe runtime/langgraph_example.py --dry-run --agent agents/marketing/linkedin-thought-leadership-hooks-b2b-saas.md
 ```
 
 `--dry-run` uses stub tools and a fake model so CI and laptops without keys still execute the loop.
@@ -38,6 +42,39 @@ python eval_harness.py
 
 Crew + skill lint: `python ../scripts/lint_crews_and_skills.py`.
 
+### CrewAI adapter (Markdown crews)
+
+Maps `crews/*.md` to CrewAI Agent/Task/Crew. `--dry-run` does **not** import CrewAI or call a model:
+
+```bash
+python crewai_adapter.py --dry-run --crew ../crews/shopify-physical-launch.md
+python crewai_adapter.py --all --dry-run
+```
+
+Live kickoff (optional extras + `OPENAI_API_KEY`):
+
+```bash
+pip install crewai
+python crewai_adapter.py --crew ../crews/shopify-physical-launch.md --task "Launch a ceramic mug SKU"
+```
+
+Reliability rules the adapter always encodes: `allow_delegation=False`, `human_input=True` when the crew lists `human_gates`, every frontmatter tool is stubbed as `TOOL_UNAVAILABLE`, memory is namespaced by `--workspace-id`. After kickoff the existing Reflexion loop still runs.
+
+### Traces and hosted evals
+
+Leave keys unset and nothing is exported (CI stays dark).
+
+- **LangSmith:** set `LANGSMITH_API_KEY` (and optionally `LANGSMITH_TRACING=true`). `observe.py` attaches CrewAI + OpenAI OpenTelemetry instrumentors.
+- **Langfuse (OSS swap):** set `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY` instead.
+
+Promote the same held-out YAML (does not replace heuristic CI):
+
+```bash
+python eval_harness.py --upload-langsmith
+python eval_harness.py --upload-langfuse
+python eval_harness.py --model-loop   # needs OPENAI_API_KEY
+```
+
 With keys:
 
 ```bash
@@ -56,9 +93,12 @@ python langgraph_example.py --agent ../agents/finance/invoice-data-extractor-wav
 
 ### CrewAI / AutoGen
 
+- Use `runtime/crewai_adapter.py` instead of hand-writing `agents.yaml`.
 - `role` + `goal` = `# Role` + `# Mission`.
 - `backstory` = Constraints + Memory Protocol.
-- Share the same skill search tool across crew members.
+- Sequential `Task(context=...)` = the crew `## Edges` section.
+- `human_input=True` = crew `human_gates`.
+- Share the same skill search tool across crew members. Do not turn on hierarchical process unless the crew file asks for it.
 
 ### Claude Code / Cursor
 

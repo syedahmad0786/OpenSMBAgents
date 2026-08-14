@@ -98,7 +98,7 @@ OpenSMBAgents/
 ├── agents/                      # 15 categories, 350+ specialists
 ├── skills/                      # Voyager-style shared procedures
 ├── memory/schemas/              # graph + episodic contracts
-├── runtime/                     # minimal LangGraph + memory examples
+├── runtime/                     # LangGraph loop, CrewAI adapter, evals, traces
 └── .github/workflows/
 ```
 
@@ -126,12 +126,17 @@ print(result.output)
 
 Details: [`docs/how-to-run.md`](docs/how-to-run.md).
 
-**Crews.** Load a pre-wired graph from [`crews/`](crews/) (Shopify launch, local-service presence, founder week, freelancer close, agency QBR). Each node is still one `.md` specialist.
+**Crews.** Load a pre-wired graph from [`crews/`](crews/) (Shopify launch, local-service presence, founder week, freelancer close, agency QBR). Each node is still one `.md` specialist. The CrewAI adapter maps those files — no hand-written `agents.yaml`:
 
-**Eval.** Held-out tasks live in `runtime/eval_suite.yaml`:
+```bash
+python runtime/crewai_adapter.py --dry-run --crew crews/shopify-physical-launch.md
+```
+
+**Eval.** Held-out tasks live in `runtime/eval_suite.yaml`. Heuristic CI is the default. Optional LangSmith/Langfuse upload needs keys:
 
 ```bash
 python runtime/eval_harness.py
+python runtime/eval_harness.py --upload-langsmith
 ```
 
 ---
@@ -199,8 +204,11 @@ Every agent uses [`templates/agent-template.md`](templates/agent-template.md).
 - [x] Multi-agent crews (`crews/`)
 - [x] Held-out eval harness (`runtime/eval_harness.py`)
 - [x] Letta / MemGPT-style paging example (`runtime/letta_paging_example.py`)
+- [x] CrewAI adapter from Markdown crews (`runtime/crewai_adapter.py`)
+- [x] Env-gated LangSmith / Langfuse traces (`runtime/observe.py`)
+- [x] Hosted eval upload from `eval_suite.yaml` (heuristic suite stays CI-default)
 - [ ] Hosted Graphiti/Zep wiring in a real workspace
-- [ ] Model-in-the-loop evals (heuristic suite is CI-default)
+- [ ] Model-in-the-loop evals in CI (local `--model-loop` is available)
 
 ---
 

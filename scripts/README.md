@@ -13,6 +13,8 @@ cd OpenSMBAgents
 python scripts/generate_all.py
 python scripts/validate_agents.py
 python scripts/stress_test.py
+python runtime/eval_harness.py
+python runtime/crewai_adapter.py --dry-run --crew crews/shopify-physical-launch.md
 python -m pytest
 ```
 

@@ -17,6 +17,14 @@ human_gates: [send, pay, publish, file]
 
 Do not invent a god-router. If a job needs a new specialist, add an agent first.
 
+Run a crew without keys:
+
+```bash
+python runtime/crewai_adapter.py --dry-run --crew crews/shopify-physical-launch.md
+```
+
+The adapter sets `allow_delegation=False`, turns `human_gates` into `human_input=True`, and stubs every listed tool as `TOOL_UNAVAILABLE`.
+
 ## Index
 
 | Crew | Job |

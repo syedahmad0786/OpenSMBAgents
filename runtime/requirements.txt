@@ -8,3 +8,13 @@ pytest>=8.0
 # langchain-openai>=0.2.0
 # chromadb>=0.5.0
 # networkx>=3.2
+
+# Optional CrewAI runner + hosted traces/evals (CI does not need these)
+# crewai>=0.80.0
+# langsmith>=0.2.0
+# opentelemetry-sdk>=1.27.0
+# opentelemetry-instrumentation-crewai>=0.40.0
+# opentelemetry-instrumentation-openai>=0.40.0
+# openinference-instrumentation-crewai>=0.1.0
+# langfuse>=2.0.0
+# openai>=1.40.0
