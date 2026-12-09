@@ -30,6 +30,14 @@ Crew dry-run (no `crewai` package, no keys):
 python crewai_adapter.py --dry-run --crew ../crews/shopify-physical-launch.md
 ```
 
+AMP import pack (generated, default LLM `openrouter/openai/gpt-oss-20b:free`):
+
+```bash
+python scripts/export_amp_crews.py
+```
+
+Then Connect GitHub at app.crewai.com with working directory `amp/<crew-name>`. Details: [`amp/README.md`](../amp/README.md).
+
 Hosted eval dataset (needs a key; CI does not run this):
 
 ```bash

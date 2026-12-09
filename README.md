@@ -99,6 +99,7 @@ OpenSMBAgents/
 ├── skills/                      # Voyager-style shared procedures
 ├── memory/schemas/              # graph + episodic contracts
 ├── runtime/                     # LangGraph loop, CrewAI adapter, evals, traces
+├── amp/                         # Generated CrewAI AMP JSON-first crews (import pack)
 └── .github/workflows/
 ```
 
@@ -207,6 +208,7 @@ Every agent uses [`templates/agent-template.md`](templates/agent-template.md).
 - [x] CrewAI adapter from Markdown crews (`runtime/crewai_adapter.py`)
 - [x] Env-gated LangSmith / Langfuse traces (`runtime/observe.py`)
 - [x] Hosted eval upload from `eval_suite.yaml` (heuristic suite stays CI-default)
+- [x] CrewAI AMP JSON-first export (`amp/`, `scripts/export_amp_crews.py`)
 - [ ] Hosted Graphiti/Zep wiring in a real workspace
 - [ ] Model-in-the-loop evals in CI (local `--model-loop` is available)
 

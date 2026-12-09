@@ -1,0 +1,61 @@
+{
+  "name": "freelancer-month-close",
+  "agents": [
+    "invoice-data-extractor-wave-quickbooks",
+    "late-invoice-chase-sequence-freelancers",
+    "invoice-template-compliance-checker-freelancers",
+    "bookkeeper-handoff-packet-monthly"
+  ],
+  "tasks": [
+    {
+      "name": "task-invoice-data-extractor-wave-quickbooks",
+      "description": "Execute your specialist mission for crew 'freelancer-month-close'.\nCrew goal: Month-end bookkeeping draft for a Wave/QBO freelancer — extract, chase, handoff\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): ledger.post, email.send, payment.collect. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: none (you are a source node).",
+      "expected_output": "In-policy draft artifact. HUMAN GATE before send/pay/publish. Do not invent tool results.",
+      "agent": "invoice-data-extractor-wave-quickbooks",
+      "human_input": true,
+      "markdown": true
+    },
+    {
+      "name": "task-late-invoice-chase-sequence-freelancers",
+      "description": "Execute your specialist mission for crew 'freelancer-month-close'.\nCrew goal: Month-end bookkeeping draft for a Wave/QBO freelancer — extract, chase, handoff\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): ledger.post, email.send, payment.collect. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: structured invoice + policy flags.",
+      "expected_output": "structured invoice + policy flags.",
+      "agent": "late-invoice-chase-sequence-freelancers",
+      "human_input": true,
+      "markdown": true,
+      "context": [
+        "task-invoice-data-extractor-wave-quickbooks"
+      ]
+    },
+    {
+      "name": "task-invoice-template-compliance-checker-freelancers",
+      "description": "Execute your specialist mission for crew 'freelancer-month-close'.\nCrew goal: Month-end bookkeeping draft for a Wave/QBO freelancer — extract, chase, handoff\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): ledger.post, email.send, payment.collect. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: structured invoice + policy flags.",
+      "expected_output": "structured invoice + policy flags.",
+      "agent": "invoice-template-compliance-checker-freelancers",
+      "human_input": true,
+      "markdown": true,
+      "context": [
+        "task-invoice-data-extractor-wave-quickbooks"
+      ]
+    },
+    {
+      "name": "task-bookkeeper-handoff-packet-monthly",
+      "description": "Execute your specialist mission for crew 'freelancer-month-close'.\nCrew goal: Month-end bookkeeping draft for a Wave/QBO freelancer — extract, chase, handoff\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): ledger.post, email.send, payment.collect. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: overdue invoices only (`foots: true`). Out-of-balance invoices escalate, never chase.; overdue invoices only (`foots: true`). Out-of-balance invoices escalate, never chase.; overdue invoices only (`foots: true`). Out-of-balance invoices escalate, never chase.",
+      "expected_output": "overdue invoices only (`foots: true`). Out-of-balance invoices escalate, never chase. overdue invoices only (`foots: true`). Out-of-balance invoices escalate, never chase. overdue invoices only (`foots: true`). Out-of-balance invoices escalate, never chase.",
+      "agent": "bookkeeper-handoff-packet-monthly",
+      "human_input": true,
+      "markdown": true,
+      "context": [
+        "task-invoice-data-extractor-wave-quickbooks",
+        "task-invoice-template-compliance-checker-freelancers",
+        "task-late-invoice-chase-sequence-freelancers"
+      ]
+    }
+  ],
+  "process": "sequential",
+  "verbose": true,
+  "memory": false,
+  "inputs": {
+    "task": "Month-end bookkeeping draft for a Wave/QBO freelancer — extract, chase, handoff",
+    "workspace_id": "demo"
+  }
+}

@@ -39,6 +39,23 @@ EDGE_BOTH_RE = re.compile(r"\bBoth\s*(?:→|->)\s*`([^`]+)`", re.I)
 EDGE_SINGLE_RE = re.compile(r"^\s*\d+\.\s*`([^`]+)`\s*$")
 ARTIFACT_RE = re.compile(r"Artifact:\s*(.+)", re.I)
 SKIP_AGENT_FILES = {"INDEX.md", "README.md"}
+DEFAULT_TEST_LLM = "openrouter/openai/gpt-oss-20b:free"
+
+
+def _default_llm() -> str:
+    import os
+
+    return os.getenv("OPENSMB_MODEL", DEFAULT_TEST_LLM)
+
+
+def _has_model_key() -> bool:
+    import os
+
+    return bool(
+        os.getenv("OPENROUTER_API_KEY")
+        or os.getenv("OPENAI_API_KEY")
+        or os.getenv("ANTHROPIC_API_KEY")
+    )
 
 
 @dataclass
@@ -445,14 +462,17 @@ def to_crewai_objects(mapped: MappedCrew, user_task: str) -> dict[str, Any]:
     agents_by_slug: dict[str, Any] = {}
     for mapped_agent in mapped.agents:
         tools_by_slug[mapped_agent.slug] = _crewai_stub_tools(mapped_agent.tools)
-        agents_by_slug[mapped_agent.slug] = Agent(
-            role=mapped_agent.role,
-            goal=mapped_agent.goal,
-            backstory=mapped_agent.backstory,
-            tools=tools_by_slug[mapped_agent.slug],
-            allow_delegation=False,
-            verbose=True,
-        )
+        agent_kwargs: dict[str, Any] = {
+            "role": mapped_agent.role,
+            "goal": mapped_agent.goal,
+            "backstory": mapped_agent.backstory,
+            "tools": tools_by_slug[mapped_agent.slug],
+            "allow_delegation": False,
+            "verbose": True,
+        }
+        if _has_model_key():
+            agent_kwargs["llm"] = _default_llm()
+        agents_by_slug[mapped_agent.slug] = Agent(**agent_kwargs)
 
     tasks_by_slug: dict[str, Any] = {}
     ordered_tasks: list[Any] = []
@@ -481,7 +501,7 @@ def to_crewai_objects(mapped: MappedCrew, user_task: str) -> dict[str, Any]:
         "memory": False,
     }
     if process is Process.hierarchical:
-        crew_kwargs["manager_llm"] = "gpt-4o-mini"
+        crew_kwargs["manager_llm"] = _default_llm()
     crew = Crew(**crew_kwargs)
     return {"crew": crew, "agents": agents_by_slug, "tasks": tasks_by_slug}
 
@@ -532,7 +552,7 @@ def kickoff_crew(
     if complete is stub_complete:
         import os
 
-        if os.getenv("OPENAI_API_KEY"):
+        if os.getenv("OPENROUTER_API_KEY") or os.getenv("OPENAI_API_KEY"):
             from eval_harness import openai_complete
 
             complete = openai_complete
@@ -587,8 +607,12 @@ def main() -> None:
     if not args.dry_run:
         import os
 
-        if not (os.getenv("OPENAI_API_KEY") or os.getenv("ANTHROPIC_API_KEY")):
-            print("Need OPENAI_API_KEY or ANTHROPIC_API_KEY, or pass --dry-run", file=sys.stderr)
+        if not _has_model_key():
+            print(
+                "Need OPENROUTER_API_KEY (preferred for the test), "
+                "OPENAI_API_KEY, or ANTHROPIC_API_KEY — or pass --dry-run",
+                file=sys.stderr,
+            )
             raise SystemExit(2)
     report = kickoff_crew(mapped, task, dry_run=args.dry_run)
     print(json.dumps({k: v for k, v in report.items() if k != "output"} | {"output_preview": report["output"][:600]}, indent=2))

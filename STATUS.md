@@ -1,5 +1,41 @@
 # OpenSMBAgents — STATUS
 
+## 2026-08-14 — Switch test default to OpenRouter :free
+
+Live OpenRouter catalog has 15 `:free` models ($0 tokens). Test default is now `openai/gpt-oss-20b:free`. Qwen / MiniMax / Kimi have no free variant today — they stay as paid overflow. Constraint is 50 req/day on a free account (one Shopify crew fits; full 10-case smoke does not).
+
+Left off: AMP agents re-exported to the free model. Still need `OPENROUTER_API_KEY` in `.env` (key is free to create; tokens are $0).
+
+Next: one Shopify crew on `:free` after a key is in `.env`, then LangSmith traces.
+
+## 2026-08-14 — Chinese-model costs + AMP/LangSmith import pack
+
+Corrected the cost sheet: first pass over-indexed on Gemini/GPT/Claude. Test default is now `openrouter/qwen/qwen3.7-flash` (~$0.007 smoke). MiniMax M3 and Kimi K2.5 are the mid options. Kimi K3 is $3/$15 — Sonnet money, not a bargain. “QN” = Qwen.
+
+Generated CrewAI AMP JSON-first folders under `amp/` (5 crews, `uv.lock` each, default Qwen Flash). LangSmith is traces + `eval_harness.py --upload-langsmith`, not a Markdown import. No CrewAI/LangSmith MCP in this Cursor session — connect GitHub at app.crewai.com (working directory `amp/<crew>`) and put keys in AMP env or local `.env`, not chat.
+
+Left off: AMP pack is on `cursor/crewai-langsmith-adapter` (uncommitted). Live kickoff still needs `OPENROUTER_API_KEY` in `.env`.
+
+Next: push the branch, Connect GitHub → `amp/shopify-physical-launch`, set `OPENROUTER_API_KEY`, deploy. Optional LangSmith project `opensmbagents`.
+
+## 2026-08-14 — OpenRouter cost estimates (no key used)
+
+Priced the Reflexion loop from measured agent size (~1.4k tokens) against OpenRouter list prices. Smoke test ≈ $0.10 Flash / $0.47 Sonnet 5. Light founder month ≈ $0.58 Flash or ~$0.70 mixed. Do not run all 415 on a frontier model. Key stays in `.env` as OPENROUTER_API_KEY — not pasted in chat.
+
+Left off: estimates only. Live OpenRouter run still needs a key in `.env`.
+
+Next: if a key is in `.env`, run the 10-case suite on Gemini 2.5 Flash plus one Shopify crew.
+
+## 2026-08-14 — Ran crews locally; checked CrewAI AMP repo deploy
+
+Ran all 5 crews in `.venv` (`--all --dry-run`, 5/5). Built live CrewAI Agent/Task/Crew objects for `shopify-physical-launch`. No `OPENAI_API_KEY` in this shell, so no real `kickoff`.
+
+CrewAI AMP will not take this repo as-is. Official deploy needs: GitHub repo, `pyproject.toml` with `[tool.crewai] type = "crew"|"flow"`, committed `uv.lock`, and either JSON-first (`crew.jsonc` + `agents/*.jsonc` at project root) or classic `@CrewBase` + `src/.../main.py`. Then `crewai login` + `crewai deploy create/push`, or Connect GitHub at app.crewai.com. Monorepo needs an Advanced working directory. Env vars (LLM keys) are set on the deployment, not in git.
+
+Left off: OpenSMBAgents is Markdown-first; AMP packaging is a separate wrapper project.
+
+Next: if you want AMP, generate one JSON-first crew folder (e.g. shopify-physical-launch) from the Markdown adapter and deploy that — do not rewrite 415 agents.
+
 ## 2026-08-14 — Local .venv created and tested
 
 Created `OpenSMBAgents/.venv` (gitignored). Installed `runtime/requirements.txt` plus `crewai==1.15.16`. Ran the suite inside the venv: pytest 27 passed (including live `to_crewai_objects` on shopify-physical-launch), eval 10/10, 5/5 crew dry-runs, 415 agents OK, crew/skill lint 0, LangSmith upload correctly exits 2 without a key. CrewAI telemetry disabled unless a trace key is set.

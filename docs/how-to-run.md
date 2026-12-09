@@ -51,14 +51,26 @@ python crewai_adapter.py --dry-run --crew ../crews/shopify-physical-launch.md
 python crewai_adapter.py --all --dry-run
 ```
 
-Live kickoff (optional extras + `OPENAI_API_KEY`):
+Live kickoff (optional extras + `OPENROUTER_API_KEY`). Default test model is OpenRouter `:free` — token cost $0:
 
 ```bash
 pip install crewai
+# .env: OPENROUTER_API_KEY=...  OPENSMB_MODEL=openrouter/openai/gpt-oss-20b:free
 python crewai_adapter.py --crew ../crews/shopify-physical-launch.md --task "Launch a ceramic mug SKU"
 ```
 
 Reliability rules the adapter always encodes: `allow_delegation=False`, `human_input=True` when the crew lists `human_gates`, every frontmatter tool is stubbed as `TOOL_UNAVAILABLE`, memory is namespaced by `--workspace-id`. After kickoff the existing Reflexion loop still runs.
+
+### CrewAI AMP import (GitHub)
+
+Generated folders live under [`amp/`](../amp/README.md). Markdown stays the source of truth; re-run `python scripts/export_amp_crews.py` after catalog changes.
+
+1. Push this branch.
+2. [app.crewai.com](https://app.crewai.com) → Connect GitHub → this repo.
+3. Advanced working directory, one automation per crew, e.g. `amp/shopify-physical-launch`.
+4. Set `OPENROUTER_API_KEY` on the deployment (not in git). Optional: `LANGSMITH_API_KEY` + `LANGSMITH_TRACING=true`.
+
+This Cursor session has no CrewAI or LangSmith connector. Login stays in your browser or `crewai login` on your machine.
 
 ### Traces and hosted evals
 
@@ -72,7 +84,7 @@ Promote the same held-out YAML (does not replace heuristic CI):
 ```bash
 python eval_harness.py --upload-langsmith
 python eval_harness.py --upload-langfuse
-python eval_harness.py --model-loop   # needs OPENAI_API_KEY
+python eval_harness.py --model-loop   # OPENROUTER_API_KEY + Qwen Flash by default
 ```
 
 With keys:

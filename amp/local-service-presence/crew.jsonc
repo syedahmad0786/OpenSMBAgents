@@ -1,0 +1,56 @@
+{
+  "name": "local-service-presence",
+  "agents": [
+    "local-seo-gbp-optimizer-secondary-cities",
+    "review-request-sms-email-local-services",
+    "form-to-crm-field-map-hubspot",
+    "sms-promo-compliance-local-retail"
+  ],
+  "tasks": [
+    {
+      "name": "task-local-seo-gbp-optimizer-secondary-cities",
+      "description": "Execute your specialist mission for crew 'local-service-presence'.\nCrew goal: Secondary-city service business presence pack — GBP, review request, form-to-CRM map\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): gbp.publish, sms.send, email.send, hubspot.property.create. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: none (you are a source node).",
+      "expected_output": "In-policy draft artifact. HUMAN GATE before send/pay/publish. Do not invent tool results.",
+      "agent": "local-seo-gbp-optimizer-secondary-cities",
+      "human_input": true,
+      "markdown": true
+    },
+    {
+      "name": "task-review-request-sms-email-local-services",
+      "description": "Execute your specialist mission for crew 'local-service-presence'.\nCrew goal: Secondary-city service business presence pack — GBP, review request, form-to-CRM map\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): gbp.publish, sms.send, email.send, hubspot.property.create. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: confirmed city, service names, hours (no fake 24/7).",
+      "expected_output": "confirmed city, service names, hours (no fake 24/7).",
+      "agent": "review-request-sms-email-local-services",
+      "human_input": true,
+      "markdown": true,
+      "context": [
+        "task-local-seo-gbp-optimizer-secondary-cities"
+      ]
+    },
+    {
+      "name": "task-form-to-crm-field-map-hubspot",
+      "description": "Execute your specialist mission for crew 'local-service-presence'.\nCrew goal: Secondary-city service business presence pack — GBP, review request, form-to-CRM map\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): gbp.publish, sms.send, email.send, hubspot.property.create. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: none (you are a source node).",
+      "expected_output": "In-policy draft artifact. HUMAN GATE before send/pay/publish. Do not invent tool results.",
+      "agent": "form-to-crm-field-map-hubspot",
+      "human_input": true,
+      "markdown": true
+    },
+    {
+      "name": "task-sms-promo-compliance-local-retail",
+      "description": "Execute your specialist mission for crew 'local-service-presence'.\nCrew goal: Secondary-city service business presence pack — GBP, review request, form-to-CRM map\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): gbp.publish, sms.send, email.send, hubspot.property.create. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: confirmed city, service names, hours (no fake 24/7).",
+      "expected_output": "confirmed city, service names, hours (no fake 24/7).",
+      "agent": "sms-promo-compliance-local-retail",
+      "human_input": true,
+      "markdown": true,
+      "context": [
+        "task-review-request-sms-email-local-services"
+      ]
+    }
+  ],
+  "process": "sequential",
+  "verbose": true,
+  "memory": false,
+  "inputs": {
+    "task": "Secondary-city service business presence pack — GBP, review request, form-to-CRM map",
+    "workspace_id": "demo"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "agency-retainer-qbr",
+  "agents": [
+    "retainer-scope-one-pager-marketing-shops",
+    "utilization-alert-explainer-10-person-agency",
+    "client-qbr-deck-outline-retainers",
+    "monthly-hours-true-up-email"
+  ],
+  "tasks": [
+    {
+      "name": "task-retainer-scope-one-pager-marketing-shops",
+      "description": "Execute your specialist mission for crew 'agency-retainer-qbr'.\nCrew goal: Retainer QBR pack from shipped work — scope, utilization, deck outline\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): email.send, hours.invoice, payroll.change. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: none (you are a source node).",
+      "expected_output": "In-policy draft artifact. HUMAN GATE before send/pay/publish. Do not invent tool results.",
+      "agent": "retainer-scope-one-pager-marketing-shops",
+      "human_input": true,
+      "markdown": true
+    },
+    {
+      "name": "task-utilization-alert-explainer-10-person-agency",
+      "description": "Execute your specialist mission for crew 'agency-retainer-qbr'.\nCrew goal: Retainer QBR pack from shipped work — scope, utilization, deck outline\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): email.send, hours.invoice, payroll.change. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: none (you are a source node).",
+      "expected_output": "In-policy draft artifact. HUMAN GATE before send/pay/publish. Do not invent tool results.",
+      "agent": "utilization-alert-explainer-10-person-agency",
+      "human_input": true,
+      "markdown": true
+    },
+    {
+      "name": "task-client-qbr-deck-outline-retainers",
+      "description": "Execute your specialist mission for crew 'agency-retainer-qbr'.\nCrew goal: Retainer QBR pack from shipped work — scope, utilization, deck outline\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): email.send, hours.invoice, payroll.change. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: in/out/hours so the deck cannot invent ROI.",
+      "expected_output": "in/out/hours so the deck cannot invent ROI.",
+      "agent": "client-qbr-deck-outline-retainers",
+      "human_input": true,
+      "markdown": true,
+      "context": [
+        "task-retainer-scope-one-pager-marketing-shops"
+      ]
+    },
+    {
+      "name": "task-monthly-hours-true-up-email",
+      "description": "Execute your specialist mission for crew 'agency-retainer-qbr'.\nCrew goal: Retainer QBR pack from shipped work — scope, utilization, deck outline\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): email.send, hours.invoice, payroll.change. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: in/out/hours so the deck cannot invent ROI.",
+      "expected_output": "in/out/hours so the deck cannot invent ROI.",
+      "agent": "monthly-hours-true-up-email",
+      "human_input": true,
+      "markdown": true,
+      "context": [
+        "task-utilization-alert-explainer-10-person-agency"
+      ]
+    }
+  ],
+  "process": "sequential",
+  "verbose": true,
+  "memory": false,
+  "inputs": {
+    "task": "Retainer QBR pack from shipped work — scope, utilization, deck outline",
+    "workspace_id": "demo"
+  }
+}

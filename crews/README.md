@@ -25,6 +25,8 @@ python runtime/crewai_adapter.py --dry-run --crew crews/shopify-physical-launch.
 
 The adapter sets `allow_delegation=False`, turns `human_gates` into `human_input=True`, and stubs every listed tool as `TOOL_UNAVAILABLE`.
 
+CrewAI AMP import pack (generated, default `openrouter/openai/gpt-oss-20b:free`): [`amp/README.md`](../amp/README.md).
+
 ## Index
 
 | Crew | Job |

@@ -1,0 +1,12 @@
+[project]
+name = "opensmbagents-freelancer-month-close"
+version = "0.1.0"
+description = "OpenSMBAgents AMP export: freelancer-month-close"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "crewai>=1.15.0",
+]
+
+[tool.crewai]
+type = "crew"

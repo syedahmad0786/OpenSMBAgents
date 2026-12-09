@@ -1,0 +1,57 @@
+{
+  "name": "b2b-saas-founder-week",
+  "agents": [
+    "competitor-pricing-page-teardown-saas",
+    "changelog-writer-indie-saas",
+    "linkedin-thought-leadership-hooks-b2b-saas",
+    "reddit-value-post-saas-founders"
+  ],
+  "tasks": [
+    {
+      "name": "task-competitor-pricing-page-teardown-saas",
+      "description": "Execute your specialist mission for crew 'b2b-saas-founder-week'.\nCrew goal: One founder-week content pack — LinkedIn hooks, competitor pricing teardown, changelog\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): linkedin.publish, reddit.post, changelog.publish. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: none (you are a source node).",
+      "expected_output": "In-policy draft artifact. HUMAN GATE before send/pay/publish. Do not invent tool results.",
+      "agent": "competitor-pricing-page-teardown-saas",
+      "human_input": true,
+      "markdown": true
+    },
+    {
+      "name": "task-changelog-writer-indie-saas",
+      "description": "Execute your specialist mission for crew 'b2b-saas-founder-week'.\nCrew goal: One founder-week content pack — LinkedIn hooks, competitor pricing teardown, changelog\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): linkedin.publish, reddit.post, changelog.publish. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: none (you are a source node).",
+      "expected_output": "In-policy draft artifact. HUMAN GATE before send/pay/publish. Do not invent tool results.",
+      "agent": "changelog-writer-indie-saas",
+      "human_input": true,
+      "markdown": true
+    },
+    {
+      "name": "task-linkedin-thought-leadership-hooks-b2b-saas",
+      "description": "Execute your specialist mission for crew 'b2b-saas-founder-week'.\nCrew goal: One founder-week content pack — LinkedIn hooks, competitor pricing teardown, changelog\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): linkedin.publish, reddit.post, changelog.publish. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: one real shipped change (no invented ARR).; one real shipped change (no invented ARR).",
+      "expected_output": "one real shipped change (no invented ARR). one real shipped change (no invented ARR).",
+      "agent": "linkedin-thought-leadership-hooks-b2b-saas",
+      "human_input": true,
+      "markdown": true,
+      "context": [
+        "task-changelog-writer-indie-saas",
+        "task-competitor-pricing-page-teardown-saas"
+      ]
+    },
+    {
+      "name": "task-reddit-value-post-saas-founders",
+      "description": "Execute your specialist mission for crew 'b2b-saas-founder-week'.\nCrew goal: One founder-week content pack — LinkedIn hooks, competitor pricing teardown, changelog\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): linkedin.publish, reddit.post, changelog.publish. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: public pricing facts only, cited.",
+      "expected_output": "public pricing facts only, cited.",
+      "agent": "reddit-value-post-saas-founders",
+      "human_input": true,
+      "markdown": true,
+      "context": [
+        "task-linkedin-thought-leadership-hooks-b2b-saas"
+      ]
+    }
+  ],
+  "process": "sequential",
+  "verbose": true,
+  "memory": false,
+  "inputs": {
+    "task": "One founder-week content pack — LinkedIn hooks, competitor pricing teardown, changelog",
+    "workspace_id": "demo"
+  }
+}

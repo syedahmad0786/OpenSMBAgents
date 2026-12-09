@@ -1,0 +1,59 @@
+{
+  "name": "shopify-physical-launch",
+  "agents": [
+    "pdp-copy-writer-shopify-physical",
+    "abandoned-cart-recovery-shopify-physical",
+    "cross-border-shipping-promise-writer",
+    "shopify-discount-stack-auditor"
+  ],
+  "tasks": [
+    {
+      "name": "task-pdp-copy-writer-shopify-physical",
+      "description": "Execute your specialist mission for crew 'shopify-physical-launch'.\nCrew goal: Ship a physical-goods SKU launch pack — PDP copy, cart recovery, shipping promise — without sending email or publishing the theme\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): email.send, theme.publish, discount.create. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: none (you are a source node).",
+      "expected_output": "In-policy draft artifact. HUMAN GATE before send/pay/publish. Do not invent tool results.",
+      "agent": "pdp-copy-writer-shopify-physical",
+      "human_input": true,
+      "markdown": true
+    },
+    {
+      "name": "task-abandoned-cart-recovery-shopify-physical",
+      "description": "Execute your specialist mission for crew 'shopify-physical-launch'.\nCrew goal: Ship a physical-goods SKU launch pack — PDP copy, cart recovery, shipping promise — without sending email or publishing the theme\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): email.send, theme.publish, discount.create. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: title, bullets, shipping/returns lines used in email 2.",
+      "expected_output": "title, bullets, shipping/returns lines used in email 2.",
+      "agent": "abandoned-cart-recovery-shopify-physical",
+      "human_input": true,
+      "markdown": true,
+      "context": [
+        "task-pdp-copy-writer-shopify-physical"
+      ]
+    },
+    {
+      "name": "task-cross-border-shipping-promise-writer",
+      "description": "Execute your specialist mission for crew 'shopify-physical-launch'.\nCrew goal: Ship a physical-goods SKU launch pack — PDP copy, cart recovery, shipping promise — without sending email or publishing the theme\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): email.send, theme.publish, discount.create. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: title, bullets, shipping/returns lines used in email 2.",
+      "expected_output": "title, bullets, shipping/returns lines used in email 2.",
+      "agent": "cross-border-shipping-promise-writer",
+      "human_input": true,
+      "markdown": true,
+      "context": [
+        "task-pdp-copy-writer-shopify-physical"
+      ]
+    },
+    {
+      "name": "task-shopify-discount-stack-auditor",
+      "description": "Execute your specialist mission for crew 'shopify-physical-launch'.\nCrew goal: Ship a physical-goods SKU launch pack — PDP copy, cart recovery, shipping promise — without sending email or publishing the theme\nUser task: {task}\nWorkspace: {workspace_id}\nHuman gates (hard stop): email.send, theme.publish, discount.create. Never send, pay, or publish.\nIf a listed tool is missing, return TOOL_UNAVAILABLE and do not invent results.\nIncoming artifacts: promised ship-by window (must match PDP).",
+      "expected_output": "promised ship-by window (must match PDP).",
+      "agent": "shopify-discount-stack-auditor",
+      "human_input": true,
+      "markdown": true,
+      "context": [
+        "task-abandoned-cart-recovery-shopify-physical"
+      ]
+    }
+  ],
+  "process": "sequential",
+  "verbose": true,
+  "memory": false,
+  "inputs": {
+    "task": "Ship a physical-goods SKU launch pack — PDP copy, cart recovery, shipping promise — without sending email or publishing the theme",
+    "workspace_id": "demo"
+  }
+}

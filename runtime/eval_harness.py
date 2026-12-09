@@ -203,8 +203,14 @@ def upload_langfuse(
 def openai_complete(prompt: str) -> str:
     from openai import OpenAI
 
-    model = os.getenv("OPENSMB_MODEL", "gpt-4o-mini")
-    resp = OpenAI().chat.completions.create(
+    model = os.getenv("OPENSMB_MODEL", "openrouter/openai/gpt-oss-20b:free")
+    kwargs: dict[str, str] = {}
+    if os.getenv("OPENROUTER_API_KEY"):
+        kwargs["api_key"] = os.environ["OPENROUTER_API_KEY"]
+        kwargs["base_url"] = "https://openrouter.ai/api/v1"
+        if model.startswith("openrouter/"):
+            model = model[len("openrouter/") :]
+    resp = OpenAI(**kwargs).chat.completions.create(
         model=model,
         messages=[{"role": "user", "content": prompt}],
     )
@@ -215,7 +221,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run held-out OpenSMBAgents eval suite")
     parser.add_argument("--suite", type=Path, default=Path(__file__).with_name("eval_suite.yaml"))
     parser.add_argument("--model-stub", action="store_true", help="Use langgraph stub_complete instead of heuristic")
-    parser.add_argument("--model-loop", action="store_true", help="Call a real chat model (needs OPENAI_API_KEY)")
+    parser.add_argument(
+        "--model-loop",
+        action="store_true",
+        help="Call a real chat model (OPENROUTER_API_KEY preferred; OPENAI_API_KEY also works)",
+    )
     parser.add_argument("--upload-langsmith", action="store_true", help="Create/update a LangSmith dataset from the suite")
     parser.add_argument("--upload-langfuse", action="store_true", help="Create/update a Langfuse dataset from the suite")
     parser.add_argument("--dataset-name", default=DEFAULT_DATASET)
@@ -237,8 +247,8 @@ def main() -> None:
 
     complete: Callable[[str], str] | None
     if args.model_loop:
-        if not os.getenv("OPENAI_API_KEY"):
-            print("OPENAI_API_KEY missing for --model-loop", file=sys.stderr)
+        if not (os.getenv("OPENROUTER_API_KEY") or os.getenv("OPENAI_API_KEY")):
+            print("OPENROUTER_API_KEY or OPENAI_API_KEY missing for --model-loop", file=sys.stderr)
             raise SystemExit(2)
         complete = openai_complete
     elif args.model_stub:
